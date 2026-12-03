@@ -1,0 +1,69 @@
+import { AlertTriangle, Clock3, Droplet } from "lucide-react";
+import { PAIN_POINTS } from "@/data/scentara";
+
+const ICONS = {
+  cloying: AlertTriangle,
+  overspraying: Droplet,
+  fatigue: Clock3,
+} as const;
+
+export function ProblemSection() {
+  return (
+    <section id="masalah" className="bg-white py-16 md:py-24">
+      <div className="mx-auto max-w-[1200px] px-5 md:px-8 lg:px-12">
+        <div className="max-w-[680px]">
+          <span className="inline-flex rounded-full bg-[#DBF2F1] px-3.5 py-1.5 text-[11px] font-bold tracking-[0.08em] text-[#287778] uppercase">
+            Latar Belakang Masalah
+          </span>
+          <h2 className="mt-4 text-[30px] leading-[1.2] font-extrabold text-[#133838] md:text-[38px]">
+            Banyak koleksi parfum, tapi tetap bingung setiap pagi?
+          </h2>
+          <p className="mt-3 text-[16px] leading-[1.6] font-medium text-[#4A6A69]">
+            Dari wawancara bersama mahasiswa S1 Universitas Indonesia, masalah utama bukan
+            kurangnya pilihan parfum—melainkan tiga hambatan harian ini.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {PAIN_POINTS.map((point) => {
+            const Icon = ICONS[point.id as keyof typeof ICONS];
+            return (
+              <article
+                key={point.id}
+                className="flex flex-col justify-between rounded-[20px] border border-[#F5F5F5] bg-[#FFFFFF] p-6 shadow-scentara-card-hover"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <div
+                      className="flex h-11 w-11 items-center justify-center rounded-[14px]"
+                      style={{ backgroundColor: point.accentBg, color: point.accentFg }}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <span
+                      className="rounded-full px-3 py-1 text-[11px] font-semibold"
+                      style={{ backgroundColor: point.accentBg, color: point.accentFg }}
+                    >
+                      {point.tag}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 text-[19px] leading-[1.35] font-extrabold text-[#133838]">
+                    {point.title}
+                  </h3>
+                  <p className="mt-3 text-[14px] leading-[1.6] font-normal text-[#4A6A69]">
+                    {point.description}
+                  </p>
+                </div>
+
+                <div className="mt-5 rounded-[14px] bg-[#F3FBFA] px-3.5 py-2.5 text-[12px] font-semibold text-[#287778]">
+                  Dampak: {point.impact}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

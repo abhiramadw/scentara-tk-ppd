@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  /* Surfaces & Backgrounds (Scentara DESIGN_SYSTEM.md) */
+  --bg-page: #F3FBFA;
+  --bg-surface: #FFFFFF;
+  --bg-mint-soft: #DBF2F1;
+  --bg-blue-soft: #EBF5F6;
+  --bg-neutral-soft: #EEF3F3;
+
+  /* Text Hierarchy */
+  --text-primary: #133838;
+  --text-secondary: #184848;
+  --text-body: #4A6A69;
+  --text-muted: #6E8C8B;
+  --text-nav-inactive: #404040;
+
+  /* Brand & Interactive */
+  --brand-primary: #359FA0;
+  --brand-primary-hover: #308F90;
+  --brand-dark: #287778;
+  --brand-darker: #205F60;
+  --brand-mint: #8AD6D1;
+  --brand-mint-dark: #7CC1BC;
+
+  /* Borders & Dividers */
+  --border-subtle: #D3E8E7;
+  --border-light: #F5F5F5;
+  --border-muted: #9FB8B7;
+
+  /* Pro, Tips & Semantic Accents */
+  --pro-gold: #E3A93A;
+  --tips-bg: #FBF0C8;
+  --tips-title: #7A5B0A;
+  --tips-body: #5B4608;
+  --warning-amber: #B87A2E;
+  --accent-coral: #E07A6B;
+  --accent-crimson: #C4574A;
+  --danger-text: #B5473A;
+  --sun-yellow: #F7D77A;
+
+  /* Aroma Category Chips */
+  --chip-floral-bg: #F8E3E0;
+  --chip-floral-fg: #94483E;
+  --chip-fresh-bg: #DBF2F1;
+  --chip-fresh-fg: #287778;
+  --chip-woody-bg: #EEE3D5;
+  --chip-woody-fg: #6B4A2B;
+  --chip-warm-bg: #F6DFCB;
+  --chip-warm-fg: #8A4F25;
+  --chip-citrus-bg: #FBF0C8;
+  --chip-citrus-fg: #7A5B0A;
+  --chip-sweet-bg: #E8E2F1;
+  --chip-sweet-fg: #5B4B7A;
+  --note-green-bg: #DDF3E2;
+  --note-pear-bg: #E7F3C9;
+  --note-jasmine-bg: #FFF3D6;
+  --note-rose-bg: #FCE1EA;
+
+  /* Shadows */
+  --shadow-sm: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+  --shadow-base: 0px 1px 2px 0px rgba(0, 0, 0, 0.06), 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0px 2px 4px -1px rgba(0, 0, 0, 0.06), 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-card: 0px 4px 16px 0px rgba(19, 56, 56, 0.08);
+  --shadow-card-hover: 0px 10px 28px 0px rgba(19, 56, 56, 0.11);
+  --shadow-pill: 0px 3px 10px 0px rgba(19, 56, 56, 0.08);
+  --shadow-bubble: 0px 3px 8px 0px rgba(20, 71, 71, 0.18);
+  --shadow-navbar: 0px 4px 20px 0px rgba(0, 0, 0, 0.04);
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Design System Gradients & Elevations */
+.bg-scentara-page {
+  background: linear-gradient(180deg, #DBF2F1 0%, #F3FBFA 100%);
+}
+
+.bg-scentara-mint-white {
+  background: linear-gradient(180deg, #DBF2F1 0%, #FFFFFF 100%);
+}
+
+.bg-scentara-hero-mint {
+  background: linear-gradient(185deg, #8AD6D1 0%, #7CC1BC 100%);
+}
+
+.bg-scentara-cta {
+  background: linear-gradient(90deg, #359FA0 0%, #287778 100%);
+}
+
+.bg-scentara-cta:hover {
+  background: linear-gradient(90deg, #308F90 0%, #205F60 100%);
+}
+
+.bg-scentara-feature-dark {
+  background: linear-gradient(135deg, #359FA0 15%, #205F60 85%);
+}
+
+.bg-scentara-banner-dark {
+  background: linear-gradient(90deg, #1E5758 0%, #287778 100%);
+}
+
+.bg-scentara-cloying-spectrum {
+  background: linear-gradient(90deg, #8AD6D1 0%, #E07A6B 100%);
+}
+
+.shadow-scentara-card {
+  box-shadow: var(--shadow-card);
+}
+
+.shadow-scentara-card-hover {
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shadow-scentara-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.shadow-scentara-base {
+  box-shadow: var(--shadow-base);
+}
+
+.shadow-scentara-md {
+  box-shadow: var(--shadow-md);
+}
+
+.shadow-scentara-pill {
+  box-shadow: var(--shadow-pill);
+}
+
+.shadow-scentara-bubble {
+  box-shadow: var(--shadow-bubble);
+}
+
+.shadow-scentara-navbar {
+  box-shadow: var(--shadow-navbar);
+}
+
+.text-shadow-temp {
+  text-shadow: 0px 1px 2px rgba(0, 0, 0, 0.06), 0px 1px 3px rgba(0, 0, 0, 0.1);
+}
