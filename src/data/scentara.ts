@@ -425,3 +425,48 @@ export const ENCYCLOPEDIA_SAMPLES = [
     levelColor: "#E07A6B",
   },
 ];
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  tag: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: "diff",
+    tag: "Konsep Produk",
+    question: "Apa bedanya Scentara dengan Fragrantica atau Parfumo?",
+    answer:
+      "Platform seperti Fragrantica berfokus pada katalog statis berbasis empat musim (Spring/Summer/Fall/Winter). Scentara dirancang khusus untuk iklim tropis Indonesia dengan memadukan cuaca lokal real-time Depok/Jakarta, konteks ruangan (kelas ber-AC vs outdoor), dan agenda kuliah harian untuk memberi satu rekomendasi pasti setiap pagi.",
+  },
+  {
+    id: "local-decant",
+    tag: "Koleksi & Lokal",
+    question: "Apakah Scentara mendukung parfum merek lokal dan ukuran decant?",
+    answer:
+      "Ya! Basis data Scentara memuat merek lokal populer seperti HMNS, Kahf, Alchemist, dan SAFF & Co. di samping merek global. Kamu bisa mencatat koleksi Full Bottle maupun Decant (2 mL, 5 mL, 10 mL, 15 mL) lengkap dengan perkiraan sisa cairan.",
+  },
+  {
+    id: "cloying",
+    tag: "Cuaca & Ruangan",
+    question: "Bagaimana Scentara mencegah aroma menyengat (cloying) di kelas ber-AC?",
+    answer:
+      "Saat memilih rekomendasi, Scentara menghitung suhu serta kelembapan lokal dan memetakannya dengan profil Sillage, Projection, dan Longevity (SPL) parfum. Aroma manis/pekat dihindari saat siang terik agar tetap nyaman di ruang kelas tertutup maupun transportasi umum.",
+  },
+  {
+    id: "dosage",
+    tag: "Takaran Semprot",
+    question: "Bagaimana cara kerja Panduan Takaran & Titik Semprot?",
+    answer:
+      "Scentara menyesuaikan jumlah semprotan berdasarkan konsentrasi parfum (EDT, EDP, atau Extrait), durasi aktivitas, dan kepadatan ruangan. Panduan juga menampilkan titik semprot prioritas di tubuh (belakang telinga, leher, pergelangan tangan) maupun area pakaian/hijab agar wangi awet tanpa overspraying.",
+  },
+  {
+    id: "pricing",
+    tag: "Free & Pro",
+    question: "Apakah Scentara gratis digunakan?",
+    answer:
+      "Lima fitur inti MVP—rekomendasi cuaca lokal, konteks ruangan, agenda harian, panduan takaran & titik semprot, serta ensiklopedia notes & koleksi pribadi—disiapkan dalam paket Scentara Free. Paket Scentara Pro (rencana Rp100.000/tahun) ditujukan untuk fitur lanjutan seperti rotasi koleksi otomatis 7 hari dan riwayat lengkap.",
+  },
+];

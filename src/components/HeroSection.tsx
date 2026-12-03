@@ -19,20 +19,24 @@ const HERO_METRICS = [
 export function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-scentara-page pt-10 pb-16 md:pt-14 md:pb-24 lg:pt-16 lg:pb-28">
-      {/* Subtle organic circles matching Figma deco 1 & deco 2 */}
+      {/* Animated organic background circles matching Figma deco 1 & deco 2 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-16 -right-16 h-72 w-72 rounded-full bg-[#8AD6D1]/25"
+        className="animate-float-slow pointer-events-none absolute -top-16 -right-16 h-72 w-72 rounded-full bg-[#8AD6D1]/25"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-44 -left-20 h-56 w-56 rounded-full bg-[#8AD6D1]/18"
+        className="animate-float-reverse pointer-events-none absolute top-44 -left-20 h-56 w-56 rounded-full bg-[#8AD6D1]/18"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-pulse-soft pointer-events-none absolute bottom-10 left-1/3 h-40 w-40 rounded-full bg-[#DBF2F1]/70"
       />
 
       <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 px-5 md:px-8 lg:grid-cols-12 lg:gap-10 lg:px-12">
         {/* Copy & Value Proposition */}
         <div className="lg:col-span-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#DBF2F1] px-3.5 py-1.5 text-[11px] font-bold tracking-[0.08em] text-[#287778] uppercase">
+          <div className="inline-flex items-center gap-2 rounded-full bg-[#DBF2F1] px-3.5 py-1.5 text-[11px] font-bold tracking-[0.08em] text-[#287778] uppercase shadow-scentara-sm">
             <Sparkles className="h-3.5 w-3.5 text-[#359FA0]" />
             Asisten Wewangian Mahasiswa S1 UI
           </div>
@@ -44,7 +48,7 @@ export function HeroSection() {
           <p className="mt-5 max-w-[540px] text-[16px] leading-[1.6] font-medium text-[#4A6A69] md:text-[18px]">
             Berhenti menebak-nebak botol parfum setiap pagi. Scentara memadukan{" "}
             <span className="font-semibold text-[#184848]">
-              cuaca lokal real-time Depok & Jakarta
+              cuaca lokal real-time Depok &amp; Jakarta
             </span>
             , konteks{" "}
             <span className="font-semibold text-[#184848]">
@@ -57,14 +61,14 @@ export function HeroSection() {
           <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
             <a
               href="#simulasi"
-              className="inline-flex h-[54px] items-center justify-center gap-2.5 rounded-[28px] bg-scentara-cta px-7 text-[16px] font-bold text-white shadow-scentara-base transition-all hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#359FA0]"
+              className="inline-flex h-[54px] items-center justify-center gap-2.5 rounded-[28px] bg-scentara-cta px-7 text-[16px] font-bold text-white shadow-scentara-base transition-all duration-300 hover:-translate-y-1 hover:shadow-scentara-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#359FA0]"
             >
               Simulasikan Rekomendasi
               <ArrowRight className="h-5 w-5" />
             </a>
             <a
               href="#fitur"
-              className="inline-flex h-[52px] items-center justify-center rounded-[24px] border-[1.5px] border-[#359FA0] bg-white px-6 text-[15px] font-bold text-[#287778] transition-colors hover:bg-[#EBF5F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#359FA0]"
+              className="inline-flex h-[52px] items-center justify-center rounded-[24px] border-[1.5px] border-[#359FA0] bg-white px-6 text-[15px] font-bold text-[#287778] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#EBF5F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#359FA0]"
             >
               Pelajari 5 Fitur MVP
             </a>
@@ -74,7 +78,7 @@ export function HeroSection() {
             {HERO_METRICS.map((item) => (
               <div
                 key={item.value}
-                className="rounded-[20px] border border-[#F5F5F5] bg-white p-3.5 shadow-scentara-card sm:p-4"
+                className="rounded-[20px] border border-[#F5F5F5] bg-white p-3.5 shadow-scentara-card-hover hover:border-[#8AD6D1] sm:p-4"
               >
                 <div className="text-[17px] font-extrabold text-[#133838] sm:text-[20px]">
                   {item.value}
@@ -89,7 +93,7 @@ export function HeroSection() {
 
         {/* Authentic Figma Mobile App Mockup Frame ("Home" #64:707) */}
         <div className="flex justify-center lg:col-span-6 lg:justify-end">
-          <div className="relative w-full max-w-[390px] overflow-hidden rounded-[32px] border-[6px] border-white bg-gradient-to-b from-[#DBF2F1] to-[#FFFFFF] shadow-[0_20px_50px_rgba(19,56,56,0.12)]">
+          <div className="group relative w-full max-w-[390px] overflow-hidden rounded-[32px] border-[6px] border-white bg-gradient-to-b from-[#DBF2F1] to-[#FFFFFF] shadow-[0_20px_50px_rgba(19,56,56,0.12)] transition-transform duration-500 hover:-translate-y-1.5">
             {/* Top Curved Weather Hero */}
             <div className="relative overflow-hidden rounded-b-[40px] bg-scentara-hero-mint px-5 pt-6 pb-12 shadow-scentara-md">
               <img
@@ -100,7 +104,7 @@ export function HeroSection() {
               />
               <CloudSun
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-2 -right-3 h-36 w-36 text-white/20"
+                className="animate-pulse-soft pointer-events-none absolute -top-2 -right-3 h-36 w-36 text-white/20"
               />
 
               <div className="relative z-10">
@@ -130,14 +134,14 @@ export function HeroSection() {
 
                 {/* Weather Glass Chips */}
                 <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full border border-white/70 bg-white/60 px-2.5 py-1 text-[11px] font-semibold text-[#184848] backdrop-blur-xs">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/70 bg-white/60 px-2.5 py-1 text-[11px] font-semibold text-[#184848] backdrop-blur-xs transition-transform duration-200 hover:scale-105">
                     <Droplets className="h-3.5 w-3.5" />
                     Hujan 10%
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-white/70 bg-white/60 px-2.5 py-1 text-[11px] font-semibold text-[#184848] backdrop-blur-xs">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/70 bg-white/60 px-2.5 py-1 text-[11px] font-semibold text-[#184848] backdrop-blur-xs transition-transform duration-200 hover:scale-105">
                     <Wind className="h-3.5 w-3.5" />8 km/j
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-white/70 bg-white/60 px-2.5 py-1 text-[11px] font-semibold text-[#184848] backdrop-blur-xs">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/70 bg-white/60 px-2.5 py-1 text-[11px] font-semibold text-[#184848] backdrop-blur-xs transition-transform duration-200 hover:scale-105">
                     <Sun className="h-3.5 w-3.5" />
                     UV 6
                   </span>
@@ -147,22 +151,22 @@ export function HeroSection() {
 
             {/* Mascot + Speech Bubble overlapping hero */}
             <div className="relative z-20 -mt-10 flex items-end justify-end gap-2 px-5">
-              <div className="mb-3 inline-flex items-center gap-1.5 rounded-[14px] bg-white px-3.5 py-1.5 text-[12px] font-bold text-[#184848] shadow-scentara-bubble">
+              <div className="animate-mascot-bob mb-3 inline-flex items-center gap-1.5 rounded-[14px] bg-white px-3.5 py-1.5 text-[12px] font-bold text-[#184848] shadow-scentara-bubble">
                 <Sparkles className="h-3.5 w-3.5 text-[#359FA0]" />
                 <span>Today&apos;s Scent</span>
               </div>
               <img
                 src="/images/mascot-scentara.svg"
                 alt="Maskot Scentara"
-                className="h-[92px] w-[77px] object-contain drop-shadow-sm"
+                className="animate-mascot-bob h-[92px] w-[77px] object-contain drop-shadow-sm"
               />
             </div>
 
             {/* Main Recommendation Card (#76:1755) */}
             <div className="px-5 pt-1 pb-5">
-              <div className="overflow-hidden rounded-[24px] border border-[#F5F5F5] bg-[#F3FBFA] shadow-scentara-base">
+              <div className="overflow-hidden rounded-[24px] border border-[#F5F5F5] bg-[#F3FBFA] shadow-scentara-card-hover hover:border-[#8AD6D1]">
                 <div className="relative flex items-center gap-3 px-4 pt-5 pb-4">
-                  <div className="relative -ml-3 flex h-[138px] w-[112px] shrink-0 items-center justify-center">
+                  <div className="relative -ml-3 flex h-[138px] w-[112px] shrink-0 items-center justify-center transition-transform duration-300 group-hover:scale-105">
                     <img
                       src="/images/perfume-coco-chanel-6c81d1.png"
                       alt="Botol Parfum Coco Chanel"
@@ -191,7 +195,7 @@ export function HeroSection() {
                   href="#simulasi"
                   className="flex h-[36px] items-center justify-end gap-1.5 bg-[#308F90] px-4 text-[12px] font-semibold text-[#EBF5F6] transition-colors hover:bg-[#287778]"
                 >
-                  <span>Lihat Panduan & Simulasi</span>
+                  <span>Lihat Panduan &amp; Simulasi</span>
                   <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
@@ -213,7 +217,7 @@ export function HeroSection() {
                   ].map((agenda) => (
                     <div
                       key={agenda.title}
-                      className="flex items-center justify-between rounded-[16px] border border-[#D3E8E7]/70 bg-white px-3.5 py-2.5 shadow-scentara-sm"
+                      className="flex items-center justify-between rounded-[16px] border border-[#D3E8E7]/70 bg-white px-3.5 py-2.5 shadow-scentara-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8AD6D1]"
                     >
                       <div>
                         <div className="text-[13px] font-bold text-[#304B49]">

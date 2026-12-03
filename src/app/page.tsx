@@ -1,3 +1,4 @@
+import { FaqWidget } from "@/components/FaqWidget";
 import { FeaturesSection } from "@/components/FeaturesSection";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
@@ -16,6 +17,7 @@ export default function HomePage() {
         <SimulationSection />
       </main>
       <Footer />
+      <FaqWidget />
     </div>
   );
 }

@@ -10,7 +10,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Scentara — Asisten Wewangian Digital Kontekstual untuk Mahasiswa UI",
+  title: "Scentara",
   description:
     "Satu rekomendasi parfum pasti setiap pagi sesuai cuaca lokal real-time, konteks ruangan ber-AC atau outdoor, dan agenda kuliahmu — lengkap dengan panduan takaran dan titik semprot.",
 };

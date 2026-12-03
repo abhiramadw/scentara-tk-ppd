@@ -24,6 +24,7 @@ import {
   type WeatherOption,
 } from "@/data/scentara";
 import { AromaChip } from "./AromaChip";
+import { RevealOnScroll } from "./RevealOnScroll";
 
 export function SimulationSection() {
   const [weatherId, setWeatherId] = useState<WeatherOption["id"]>("cerah");
@@ -37,9 +38,18 @@ export function SimulationSection() {
   const result = computeSimulation(weatherId, roomId, agendaId);
 
   return (
-    <section id="simulasi" className="bg-white py-16 md:py-24">
-      <div className="mx-auto max-w-[1200px] px-5 md:px-8 lg:px-12">
-        <div className="max-w-[700px]">
+    <section id="simulasi" className="relative overflow-hidden bg-white py-16 md:py-24">
+      <div
+        aria-hidden="true"
+        className="animate-float-slow pointer-events-none absolute top-12 -left-20 h-56 w-56 rounded-full bg-[#DBF2F1]/70"
+      />
+      <div
+        aria-hidden="true"
+        className="animate-float-reverse pointer-events-none absolute -right-16 bottom-12 h-64 w-64 rounded-full bg-[#EBF5F6]/90"
+      />
+
+      <div className="relative mx-auto max-w-[1200px] px-5 md:px-8 lg:px-12">
+        <RevealOnScroll className="max-w-[700px]">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DBF2F1] px-3.5 py-1.5 text-[11px] font-bold tracking-[0.08em] text-[#287778] uppercase">
             <Sparkles className="h-3.5 w-3.5 text-[#359FA0]" />
             Simulasi Alur Interaktif
@@ -52,145 +62,147 @@ export function SimulationSection() {
             melihat perubahan rekomendasi parfum, meter SPL, narasi aroma, serta takaran
             semprotnya.
           </p>
-        </div>
+        </RevealOnScroll>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
           {/* Left Controls Panel */}
-          <div className="space-y-6 rounded-[24px] border border-[#D3E8E7] bg-[#F3FBFA] p-5 sm:p-6 lg:col-span-5">
-            {/* Step 1: Cuaca Lokal */}
-            <div>
-              <div className="text-[13px] font-bold text-[#133838]">
-                1. Kondisi Cuaca Lokal Depok / Jakarta
-              </div>
-              <div className="mt-2.5 grid grid-cols-3 gap-2.5">
-                {WEATHER_OPTIONS.map((w) => {
-                  const selected = w.id === weatherId;
-                  const WeatherIcon =
-                    w.id === "terik" ? Sun : w.id === "hujan" ? CloudRain : CloudSun;
-                  return (
-                    <button
-                      key={w.id}
-                      type="button"
-                      onClick={() => setWeatherId(w.id)}
-                      className={`rounded-[18px] p-3 text-left transition-all ${
-                        selected
-                          ? "border-2 border-[#359FA0] bg-[#DBF2F1]"
-                          : "border border-[#D3E8E7] bg-white shadow-scentara-sm hover:bg-[#EBF5F6]"
-                      }`}
-                    >
-                      <WeatherIcon
-                        className={`h-4 w-4 ${
-                          selected ? "text-[#287778]" : "text-[#4A6A69]"
-                        }`}
-                      />
-                      <div className="mt-1.5 text-[16px] font-extrabold text-[#133838]">
-                        {w.temp}
-                      </div>
-                      <div className="text-[11px] leading-tight font-semibold text-[#4A6A69]">
-                        {w.label}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Step 2: Konteks Ruangan */}
-            <div>
-              <div className="text-[13px] font-bold text-[#133838]">
-                2. Konteks Ruangan Aktivitas
-              </div>
-              <div className="mt-2.5 space-y-2.5">
-                {ROOM_OPTIONS.map((room) => {
-                  const selected = room.id === roomId;
-                  return (
-                    <button
-                      key={room.id}
-                      type="button"
-                      onClick={() => setRoomId(room.id)}
-                      className={`flex w-full items-center justify-between rounded-[18px] px-4 py-3 text-left transition-all ${
-                        selected
-                          ? "border-2 border-[#359FA0] bg-[#DBF2F1]"
-                          : "border border-[#D3E8E7] bg-white shadow-scentara-sm hover:bg-[#EBF5F6]"
-                      }`}
-                    >
-                      <div>
-                        <div className="text-[14px] font-bold text-[#133838]">
-                          {room.label}
-                        </div>
-                        <div className="text-[12px] text-[#4A6A69]">{room.subtitle}</div>
-                      </div>
-                      <span
-                        className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${
+          <RevealOnScroll delayMs={50} className="lg:col-span-5">
+            <div className="space-y-6 rounded-[24px] border border-[#D3E8E7] bg-[#F3FBFA] p-5 shadow-scentara-card sm:p-6">
+              {/* Step 1: Cuaca Lokal */}
+              <div>
+                <div className="text-[13px] font-bold text-[#133838]">
+                  1. Kondisi Cuaca Lokal Depok / Jakarta
+                </div>
+                <div className="mt-2.5 grid grid-cols-3 gap-2.5">
+                  {WEATHER_OPTIONS.map((w) => {
+                    const selected = w.id === weatherId;
+                    const WeatherIcon =
+                      w.id === "terik" ? Sun : w.id === "hujan" ? CloudRain : CloudSun;
+                    return (
+                      <button
+                        key={w.id}
+                        type="button"
+                        onClick={() => setWeatherId(w.id)}
+                        className={`rounded-[18px] p-3 text-left transition-all duration-200 hover:-translate-y-0.5 ${
                           selected
-                            ? "border-[#359FA0] bg-[#359FA0] text-white"
-                            : "border-[#9FB8B7] bg-white"
+                            ? "border-2 border-[#359FA0] bg-[#DBF2F1] shadow-scentara-sm"
+                            : "border border-[#D3E8E7] bg-white shadow-scentara-sm hover:bg-[#EBF5F6]"
                         }`}
                       >
-                        {selected && <Check className="h-3 w-3 stroke-[3]" />}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <WeatherIcon
+                          className={`h-4 w-4 ${
+                            selected ? "text-[#287778]" : "text-[#4A6A69]"
+                          }`}
+                        />
+                        <div className="mt-1.5 text-[16px] font-extrabold text-[#133838]">
+                          {w.temp}
+                        </div>
+                        <div className="text-[11px] leading-tight font-semibold text-[#4A6A69]">
+                          {w.label}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
 
-            {/* Step 3: Agenda Harian */}
-            <div>
-              <div className="text-[13px] font-bold text-[#133838]">
-                3. Agenda Mahasiswa Hari Ini
-              </div>
-              <div className="mt-2.5 space-y-2.5">
-                {AGENDA_OPTIONS.map((agenda) => {
-                  const selected = agenda.id === agendaId;
-                  return (
-                    <button
-                      key={agenda.id}
-                      type="button"
-                      onClick={() => setAgendaId(agenda.id)}
-                      className={`flex w-full items-center justify-between rounded-[18px] px-4 py-3 text-left transition-all ${
-                        selected
-                          ? "border-2 border-[#359FA0] bg-[#DBF2F1]"
-                          : "border border-[#D3E8E7] bg-white shadow-scentara-sm hover:bg-[#EBF5F6]"
-                      }`}
-                    >
-                      <div>
-                        <div className="text-[14px] font-bold text-[#133838]">
-                          {agenda.label}
-                        </div>
-                        <div className="flex items-center gap-2 text-[11px] text-[#4A6A69]">
-                          <span className="inline-flex items-center gap-1">
-                            <Calendar className="h-3 w-3" /> {agenda.timeRange}
-                          </span>
-                          <span>·</span>
-                          <span className="inline-flex items-center gap-1">
-                            <MapPin className="h-3 w-3" /> {agenda.location}
-                          </span>
-                        </div>
-                      </div>
-                      <span
-                        className={`flex h-5 w-5 items-center justify-center rounded-full border-2 ${
+              {/* Step 2: Konteks Ruangan */}
+              <div>
+                <div className="text-[13px] font-bold text-[#133838]">
+                  2. Konteks Ruangan Aktivitas
+                </div>
+                <div className="mt-2.5 space-y-2.5">
+                  {ROOM_OPTIONS.map((room) => {
+                    const selected = room.id === roomId;
+                    return (
+                      <button
+                        key={room.id}
+                        type="button"
+                        onClick={() => setRoomId(room.id)}
+                        className={`flex w-full items-center justify-between rounded-[18px] px-4 py-3 text-left transition-all duration-200 hover:-translate-y-0.5 ${
                           selected
-                            ? "border-[#359FA0] bg-[#359FA0] text-white"
-                            : "border-[#9FB8B7] bg-white"
+                            ? "border-2 border-[#359FA0] bg-[#DBF2F1]"
+                            : "border border-[#D3E8E7] bg-white shadow-scentara-sm hover:bg-[#EBF5F6]"
                         }`}
                       >
-                        {selected && <Check className="h-3 w-3 stroke-[3]" />}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <div>
+                          <div className="text-[14px] font-bold text-[#133838]">
+                            {room.label}
+                          </div>
+                          <div className="text-[12px] text-[#4A6A69]">{room.subtitle}</div>
+                        </div>
+                        <span
+                          className={`flex h-5 w-5 items-center justify-center rounded-full border-2 transition-colors ${
+                            selected
+                              ? "border-[#359FA0] bg-[#359FA0] text-white"
+                              : "border-[#9FB8B7] bg-white"
+                          }`}
+                        >
+                          {selected && <Check className="h-3 w-3 stroke-[3]" />}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Step 3: Agenda Harian */}
+              <div>
+                <div className="text-[13px] font-bold text-[#133838]">
+                  3. Agenda Mahasiswa Hari Ini
+                </div>
+                <div className="mt-2.5 space-y-2.5">
+                  {AGENDA_OPTIONS.map((agenda) => {
+                    const selected = agenda.id === agendaId;
+                    return (
+                      <button
+                        key={agenda.id}
+                        type="button"
+                        onClick={() => setAgendaId(agenda.id)}
+                        className={`flex w-full items-center justify-between rounded-[18px] px-4 py-3 text-left transition-all duration-200 hover:-translate-y-0.5 ${
+                          selected
+                            ? "border-2 border-[#359FA0] bg-[#DBF2F1]"
+                            : "border border-[#D3E8E7] bg-white shadow-scentara-sm hover:bg-[#EBF5F6]"
+                        }`}
+                      >
+                        <div>
+                          <div className="text-[14px] font-bold text-[#133838]">
+                            {agenda.label}
+                          </div>
+                          <div className="flex items-center gap-2 text-[11px] text-[#4A6A69]">
+                            <span className="inline-flex items-center gap-1">
+                              <Calendar className="h-3 w-3" /> {agenda.timeRange}
+                            </span>
+                            <span>·</span>
+                            <span className="inline-flex items-center gap-1">
+                              <MapPin className="h-3 w-3" /> {agenda.location}
+                            </span>
+                          </div>
+                        </div>
+                        <span
+                          className={`flex h-5 w-5 items-center justify-center rounded-full border-2 transition-colors ${
+                            selected
+                              ? "border-[#359FA0] bg-[#359FA0] text-white"
+                              : "border-[#9FB8B7] bg-white"
+                          }`}
+                        >
+                          {selected && <Check className="h-3 w-3 stroke-[3]" />}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
-          </div>
+          </RevealOnScroll>
 
           {/* Right Live Output Panel */}
-          <div className="space-y-5 lg:col-span-7">
+          <RevealOnScroll delayMs={120} className="space-y-5 lg:col-span-7">
             {/* Hero Recommendation Result Card */}
-            <div className="relative overflow-hidden rounded-[28px] bg-scentara-feature-dark p-6 text-white shadow-scentara-card md:p-7">
+            <div className="group relative overflow-hidden rounded-[28px] bg-scentara-feature-dark p-6 text-white shadow-scentara-card-hover md:p-7">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-16 -right-12 h-56 w-56 rounded-full bg-white/10"
+                className="animate-float-slow pointer-events-none absolute -top-16 -right-12 h-56 w-56 rounded-full bg-white/10"
               />
 
               <div className="relative flex flex-wrap items-center justify-between gap-2">
@@ -213,7 +225,7 @@ export function SimulationSection() {
 
               <div className="relative mt-5 flex flex-col gap-5 sm:flex-row sm:items-center">
                 <div
-                  className="flex h-24 w-24 shrink-0 items-center justify-center rounded-[22px] p-2.5 shadow-scentara-base"
+                  className="flex h-24 w-24 shrink-0 items-center justify-center rounded-[22px] p-2.5 shadow-scentara-base transition-transform duration-300 group-hover:scale-105"
                   style={{ backgroundColor: result.thumbBg }}
                 >
                   <img
@@ -255,7 +267,9 @@ export function SimulationSection() {
                   &ldquo;{result.narrative}&rdquo;
                 </p>
                 <p className="mt-2 text-[12px] leading-[1.55] text-[#4A6A69]">
-                  <strong className="text-[#287778]">Mengapa cocok untuk {activeAgenda.label}:</strong>{" "}
+                  <strong className="text-[#287778]">
+                    Mengapa cocok untuk {activeAgenda.label}:
+                  </strong>{" "}
                   {result.reason}
                 </p>
               </div>
@@ -263,8 +277,7 @@ export function SimulationSection() {
 
             {/* Bottom Row: Dosage & Placement + SPL Meters */}
             <div className="grid gap-5 md:grid-cols-2">
-              {/* Spray Dosage & Placement */}
-              <div className="rounded-[20px] border border-[#D3E8E7] bg-[#F3FBFA] p-5 shadow-scentara-sm">
+              <div className="rounded-[20px] border border-[#D3E8E7] bg-[#F3FBFA] p-5 shadow-scentara-card-hover hover:border-[#8AD6D1]">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-2 text-[14px] font-bold text-[#133838]">
                     <SprayCan className="h-4 w-4 text-[#359FA0]" />
@@ -275,14 +288,15 @@ export function SimulationSection() {
                   </span>
                 </div>
                 <div className="mt-1 text-[12px] text-[#4A6A69]">
-                  Estimasi ketahanan: <strong className="text-[#133838]">{result.duration}</strong>
+                  Estimasi ketahanan:{" "}
+                  <strong className="text-[#133838]">{result.duration}</strong>
                 </div>
 
                 <div className="mt-3.5 space-y-2">
                   {result.placementPoints.map((pt, idx) => (
                     <div
                       key={pt.spot}
-                      className="flex items-center justify-between rounded-[14px] bg-white px-3 py-2 text-[12px]"
+                      className="flex items-center justify-between rounded-[14px] bg-white px-3 py-2 text-[12px] transition-transform duration-200 hover:translate-x-1"
                     >
                       <span className="flex items-center gap-2 font-bold text-[#133838]">
                         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#E07A6B] text-[10px] font-bold text-white">
@@ -296,8 +310,7 @@ export function SimulationSection() {
                 </div>
               </div>
 
-              {/* SPL Adjustment + Notes + Golden Tip */}
-              <div className="flex flex-col justify-between gap-4 rounded-[20px] border border-[#D3E8E7] bg-white p-5 shadow-scentara-sm">
+              <div className="flex flex-col justify-between gap-4 rounded-[20px] border border-[#D3E8E7] bg-white p-5 shadow-scentara-card-hover hover:border-[#8AD6D1]">
                 <div className="space-y-2.5">
                   <div className="text-[14px] font-bold text-[#133838]">
                     Penyesuaian SPL &amp; Notes Utama
@@ -316,7 +329,7 @@ export function SimulationSection() {
                       </div>
                       <div className="mt-1 h-2 w-full rounded-[4px] bg-[#DBF2F1]">
                         <div
-                          className="h-2 rounded-[4px] transition-all duration-300"
+                          className="h-2 rounded-[4px] transition-all duration-500 ease-out"
                           style={{ width: `${meter.pct}%`, backgroundColor: meter.color }}
                         />
                       </div>
@@ -324,26 +337,27 @@ export function SimulationSection() {
                   ))}
 
                   <div className="pt-1 text-[11px] leading-[1.5] text-[#4A6A69]">
-                    <strong className="text-[#133838]">Top:</strong> {result.notes.top.join(", ")}{" "}
-                    · <strong className="text-[#133838]">Mid:</strong>{" "}
+                    <strong className="text-[#133838]">Top:</strong>{" "}
+                    {result.notes.top.join(", ")} ·{" "}
+                    <strong className="text-[#133838]">Mid:</strong>{" "}
                     {result.notes.middle.join(", ")} ·{" "}
                     <strong className="text-[#133838]">Base:</strong>{" "}
                     {result.notes.base.join(", ")}
                   </div>
                 </div>
 
-                {/* Golden Tips Callout */}
                 <div className="flex items-start gap-2.5 rounded-[16px] bg-[#FBF0C8] p-3.5">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-[#E3A93A] text-white">
                     <Lightbulb className="h-4 w-4" />
                   </span>
                   <p className="text-[12px] leading-[1.5] font-medium text-[#5B4608]">
-                    <strong className="text-[#7A5B0A]">Saran Pemakaian:</strong> {result.tip}
+                    <strong className="text-[#7A5B0A]">Saran Pemakaian:</strong>{" "}
+                    {result.tip}
                   </p>
                 </div>
               </div>
             </div>
-          </div>
+          </RevealOnScroll>
         </div>
       </div>
     </section>
