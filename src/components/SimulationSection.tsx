@@ -38,17 +38,8 @@ export function SimulationSection() {
   const result = computeSimulation(weatherId, roomId, agendaId);
 
   return (
-    <section id="simulasi" className="relative overflow-hidden bg-white py-16 md:py-24">
-      <div
-        aria-hidden="true"
-        className="animate-float-slow pointer-events-none absolute top-12 -left-20 h-56 w-56 rounded-full bg-[#DBF2F1]/70"
-      />
-      <div
-        aria-hidden="true"
-        className="animate-float-reverse pointer-events-none absolute -right-16 bottom-12 h-64 w-64 rounded-full bg-[#EBF5F6]/90"
-      />
-
-      <div className="relative mx-auto max-w-[1200px] px-5 md:px-8 lg:px-12">
+    <section id="simulasi" className="bg-white py-16 md:py-24">
+      <div className="mx-auto max-w-[1200px] px-5 md:px-8 lg:px-12">
         <RevealOnScroll className="max-w-[700px]">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#DBF2F1] px-3.5 py-1.5 text-[11px] font-bold tracking-[0.08em] text-[#287778] uppercase">
             <Sparkles className="h-3.5 w-3.5 text-[#359FA0]" />

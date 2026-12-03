@@ -1,4 +1,5 @@
 import { ArrowUpRight, Sparkles } from "lucide-react";
+import { DropLoveButton } from "./DropLoveButton";
 import { RevealOnScroll } from "./RevealOnScroll";
 
 export function Footer() {
@@ -7,15 +8,17 @@ export function Footer() {
       <div className="mx-auto max-w-[1200px] px-5 md:px-8 lg:px-12">
         {/* Closing Banner matching Home banner / Tambah koleksi (#92:50) */}
         <RevealOnScroll>
-          <div className="relative overflow-hidden rounded-[28px] bg-scentara-banner-dark p-7 text-white shadow-scentara-md md:p-10">
-            <div
-              aria-hidden="true"
-              className="animate-float-slow pointer-events-none absolute -top-14 right-12 h-44 w-44 rounded-full bg-[#5CC9C7]/20"
-            />
-            <div
-              aria-hidden="true"
-              className="animate-float-reverse pointer-events-none absolute -bottom-12 -right-6 h-32 w-32 rounded-full bg-[#8AD6D1]/20"
-            />
+          <div className="relative rounded-[28px] bg-scentara-banner-dark p-7 text-white shadow-scentara-md md:p-10">
+            <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-[28px]">
+              <div
+                aria-hidden="true"
+                className="animate-float-slow absolute -top-14 right-12 h-44 w-44 rounded-full bg-[#5CC9C7]/20"
+              />
+              <div
+                aria-hidden="true"
+                className="animate-float-reverse absolute -bottom-12 -right-6 h-32 w-32 rounded-full bg-[#8AD6D1]/20"
+              />
+            </div>
 
             <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
               <div className="flex items-center gap-5">
@@ -24,7 +27,7 @@ export function Footer() {
                   alt="Maskot Scentara"
                   className="animate-mascot-bob hidden h-24 w-20 shrink-0 object-contain sm:block"
                 />
-                <div className="max-w-[580px]">
+                <div className="max-w-[540px]">
                   <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold tracking-[0.06em] text-[#DBF2F1] uppercase">
                     <Sparkles className="h-3.5 w-3.5" />
                     Bukan Sekadar Wangi, Tapi Tahu Cara Pakainya
@@ -40,13 +43,16 @@ export function Footer() {
                 </div>
               </div>
 
-              <a
-                href="#simulasi"
-                className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-white px-6 text-[14px] font-bold text-[#184848] shadow-scentara-base transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#DBF2F1]"
-              >
-                Coba Simulasi Sekarang
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              <div className="flex flex-wrap items-center gap-3">
+                <DropLoveButton />
+                <a
+                  href="#simulasi"
+                  className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-white px-6 text-[14px] font-bold text-[#184848] shadow-scentara-base transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#DBF2F1]"
+                >
+                  Coba Simulasi Sekarang
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
             </div>
           </div>
         </RevealOnScroll>
@@ -95,7 +101,7 @@ export function Footer() {
             <div className="font-bold text-[#133838]">
               Tim Scentara · Kelompok B01
             </div>
-            <div>Proyek Pengembangan Produk Digital · Universitas Indonesia (2026)</div>
+            <div>Proyek Pengelolaan Produk Digital · Universitas Indonesia (2026)</div>
           </div>
         </div>
       </div>

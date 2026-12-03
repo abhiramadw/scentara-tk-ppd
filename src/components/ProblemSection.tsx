@@ -10,17 +10,8 @@ const ICONS = {
 
 export function ProblemSection() {
   return (
-    <section id="masalah" className="relative overflow-hidden bg-white py-16 md:py-24">
-      <div
-        aria-hidden="true"
-        className="animate-float-reverse pointer-events-none absolute -top-12 right-8 h-48 w-48 rounded-full bg-[#DBF2F1]/60"
-      />
-      <div
-        aria-hidden="true"
-        className="animate-float-slow pointer-events-none absolute -bottom-16 -left-16 h-52 w-52 rounded-full bg-[#EBF5F6]/80"
-      />
-
-      <div className="relative mx-auto max-w-[1200px] px-5 md:px-8 lg:px-12">
+    <section id="masalah" className="bg-white py-16 md:py-24">
+      <div className="mx-auto max-w-[1200px] px-5 md:px-8 lg:px-12">
         <RevealOnScroll className="max-w-[680px]">
           <span className="inline-flex rounded-full bg-[#DBF2F1] px-3.5 py-1.5 text-[11px] font-bold tracking-[0.08em] text-[#287778] uppercase">
             Latar Belakang Masalah

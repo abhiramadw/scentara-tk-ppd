@@ -197,6 +197,25 @@ body {
   }
 }
 
+@keyframes heart-float-fade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.5) rotate(0deg);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(calc(var(--tx, 0px) * 0.25), -20px, 0) scale(1.05) rotate(calc(var(--rot, 0deg) * 0.4));
+  }
+  65% {
+    opacity: 0.78;
+    transform: translate3d(calc(var(--tx, 0px) * 0.75), -78px, 0) scale(1) rotate(var(--rot, 0deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), -128px, 0) scale(0.82) rotate(calc(var(--rot, 0deg) * 1.2));
+  }
+}
+
 .animate-float-slow {
   animation: float-slow 8s ease-in-out infinite;
 }
@@ -221,13 +240,18 @@ body {
   animation: ring-ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
+.animate-heart-float {
+  animation: heart-float-fade var(--dur, 1.8s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
   .animate-float-reverse,
   .animate-pulse-soft,
   .animate-mascot-bob,
   .animate-modal-pop,
-  .animate-ring-ping {
+  .animate-ring-ping,
+  .animate-heart-float {
     animation: none !important;
   }
   .shadow-scentara-card-hover {

@@ -91,6 +91,14 @@ const ROOM_PRESETS = [
   { id: "transit", name: "Transit", desc: "KRL / Bikun / motor" },
 ] as const;
 
+const AGENDA_DAYS = [
+  { id: "sen", day: "Sen", date: "13", fullLabel: "Senin, 13 Mei", count: 2, defaultAgenda: "kuliah", hasDot: true },
+  { id: "sel", day: "Sel", date: "14", fullLabel: "Selasa, 14 Mei", count: 3, defaultAgenda: "kuliah", hasDot: true },
+  { id: "rab", day: "Rab", date: "15", fullLabel: "Rabu, 15 Mei", count: 2, defaultAgenda: "presentasi", hasDot: true },
+  { id: "kam", day: "Kam", date: "16", fullLabel: "Kamis, 16 Mei", count: 1, defaultAgenda: "kuliah", hasDot: false },
+  { id: "jum", day: "Jum", date: "17", fullLabel: "Jumat, 17 Mei", count: 2, defaultAgenda: "organisasi", hasDot: true },
+];
+
 const AGENDA_ITEMS = [
   {
     id: "kuliah",
@@ -194,6 +202,7 @@ const FILTER_OPTIONS: FilterKey[] = ["Semua", "Floral", "Fresh", "Woody", "Citru
 export function FeaturesSection() {
   const [weatherPreset, setWeatherPreset] = useState<WeatherPresetKey>("cerah");
   const [selectedRooms, setSelectedRooms] = useState<string[]>(["ac", "transit"]);
+  const [activeDayId, setActiveDayId] = useState<string>("sel");
   const [activeAgendaId, setActiveAgendaId] = useState<string>("kuliah");
   const [concentration, setConcentration] = useState<ConcentrationKey>("EDP");
   const [activeSprayPoint, setActiveSprayPoint] = useState<number>(1);
@@ -206,6 +215,8 @@ export function FeaturesSection() {
   const tierInfo = PYRAMID_TIERS[activeTier];
   const activeAgenda =
     AGENDA_ITEMS.find((a) => a.id === activeAgendaId) ?? AGENDA_ITEMS[0];
+  const activeDay =
+    AGENDA_DAYS.find((d) => d.id === activeDayId) ?? AGENDA_DAYS[1];
   const activePointObj =
     SPRAY_POINTS.find((p) => p.num === activeSprayPoint) ?? SPRAY_POINTS[0];
 
@@ -281,7 +292,7 @@ export function FeaturesSection() {
         <div className="mt-12 grid gap-7 lg:grid-cols-2">
           {/* MVP 1: Rekomendasi Berbasis Cuaca Lokal Real-Time */}
           <RevealOnScroll delayMs={40}>
-            <article className="group flex h-full flex-col justify-between rounded-[24px] border border-[#F5F5F5] bg-white p-6 shadow-scentara-card-hover hover:border-[#8AD6D1] md:p-7">
+            <article className="group flex h-full flex-col gap-6 rounded-[24px] border border-[#F5F5F5] bg-white p-6 shadow-scentara-card-hover hover:border-[#8AD6D1] md:p-7">
               <div>
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#DBF2F1] text-[#287778] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
@@ -307,7 +318,7 @@ export function FeaturesSection() {
                 </p>
               </div>
 
-              <div className="mt-6 space-y-4">
+              <div className="space-y-4">
                 {/* Interactive Weather Switcher */}
                 <div className="flex flex-wrap gap-2">
                   {(Object.keys(WEATHER_PRESETS) as WeatherPresetKey[]).map((key) => {
@@ -402,7 +413,7 @@ export function FeaturesSection() {
 
           {/* MVP 2: Penyesuaian Konteks Ruangan */}
           <RevealOnScroll delayMs={100}>
-            <article className="group flex h-full flex-col justify-between rounded-[24px] border border-[#F5F5F5] bg-white p-6 shadow-scentara-card-hover hover:border-[#8AD6D1] md:p-7">
+            <article className="group flex h-full flex-col gap-6 rounded-[24px] border border-[#F5F5F5] bg-white p-6 shadow-scentara-card-hover hover:border-[#8AD6D1] md:p-7">
               <div>
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#EBF5F6] text-[#287778] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
@@ -425,7 +436,7 @@ export function FeaturesSection() {
                 </p>
               </div>
 
-              <div className="mt-6 space-y-4">
+              <div className="space-y-4">
                 <div className="grid grid-cols-2 gap-3">
                   {ROOM_PRESETS.map((room) => {
                     const active = selectedRooms.includes(room.id);
@@ -483,7 +494,7 @@ export function FeaturesSection() {
         <div className="mt-7 grid gap-7 lg:grid-cols-2">
           {/* MVP 3: Integrasi Jadwal Harian & Agenda Mahasiswa */}
           <RevealOnScroll delayMs={40}>
-            <article className="group flex h-full flex-col justify-between rounded-[24px] border border-[#F5F5F5] bg-white p-6 shadow-scentara-card-hover hover:border-[#8AD6D1] md:p-7">
+            <article className="group flex h-full flex-col gap-5 rounded-[24px] border border-[#F5F5F5] bg-white p-6 shadow-scentara-card-hover hover:border-[#8AD6D1] md:p-7">
               <div>
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#F6DFCB] text-[#8A4F25] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
@@ -500,14 +511,64 @@ export function FeaturesSection() {
                 </div>
 
                 <p className="mt-4 text-[14px] leading-[1.6] text-[#4A6A69]">
-                  Pilih salah satu jadwal di bawah untuk melihat bagaimana Scentara
-                  menyelaraskan aroma dengan kegiatanmu—serta menyarankan{" "}
+                  Pilih hari dan jadwal kegiatan di bawah untuk melihat bagaimana Scentara
+                  menyelaraskan aroma serta menyarankan{" "}
                   <strong className="font-semibold text-[#133838]">transisi aroma</strong>{" "}
                   untuk acara malam.
                 </p>
               </div>
 
-              <div className="mt-6 space-y-3">
+              {/* Mini Day Strip matching Figma 06_Agenda_Harian v2 */}
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between text-[12px]">
+                  <span className="font-bold text-[#133838]">{activeDay.fullLabel}</span>
+                  <span className="font-medium text-[#4A6A69]">
+                    {activeDay.count} kegiatan terjadwal
+                  </span>
+                </div>
+                <div className="grid grid-cols-5 gap-2">
+                  {AGENDA_DAYS.map((d) => {
+                    const isSelected = d.id === activeDayId;
+                    return (
+                      <button
+                        key={d.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveDayId(d.id);
+                          setActiveAgendaId(d.defaultAgenda);
+                        }}
+                        className={`flex flex-col items-center justify-center rounded-[16px] py-2 transition-all duration-200 hover:-translate-y-0.5 ${
+                          isSelected
+                            ? "bg-scentara-feature-dark text-white shadow-scentara-sm"
+                            : "border border-[#D3E8E7] bg-[#F3FBFA] text-[#133838] hover:bg-[#EBF5F6]"
+                        }`}
+                      >
+                        <span
+                          className={`text-[11px] font-semibold ${
+                            isSelected ? "text-[#DBF2F1]" : "text-[#4A6A69]"
+                          }`}
+                        >
+                          {d.day}
+                        </span>
+                        <span className="text-[16px] leading-tight font-extrabold">
+                          {d.date}
+                        </span>
+                        <span
+                          className={`mt-0.5 h-1.5 w-1.5 rounded-full ${
+                            !d.hasDot
+                              ? "bg-transparent"
+                              : isSelected
+                                ? "bg-white"
+                                : "bg-[#359FA0]"
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="space-y-3">
                 {AGENDA_ITEMS.map((item) => {
                   const active = item.id === activeAgendaId;
                   return (
@@ -562,7 +623,7 @@ export function FeaturesSection() {
 
           {/* MVP 4: Panduan Takaran & Titik Semprot */}
           <RevealOnScroll delayMs={100}>
-            <article className="group flex h-full flex-col justify-between rounded-[24px] border border-[#F5F5F5] bg-white p-6 shadow-scentara-card-hover hover:border-[#8AD6D1] md:p-7">
+            <article className="group flex h-full flex-col gap-5 rounded-[24px] border border-[#F5F5F5] bg-white p-6 shadow-scentara-card-hover hover:border-[#8AD6D1] md:p-7">
               <div>
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#F8E3E0] text-[#94483E] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
@@ -585,7 +646,7 @@ export function FeaturesSection() {
                 </p>
               </div>
 
-              <div className="mt-6 space-y-4">
+              <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-[12px] font-bold text-[#133838]">
                     Pilih Konsentrasi:
