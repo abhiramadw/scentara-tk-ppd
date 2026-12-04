@@ -125,6 +125,10 @@ export const PAIN_POINTS = [
     description:
       "Parfum manis atau pekat yang dipakai saat cuaca terik Depok/Jakarta berubah terlalu menyengat ketika masuk ke ruang kelas ber-AC tertutup atau transportasi publik.",
     impact: "Risiko mengganggu teman sekelas & rasa tidak percaya diri.",
+    solutionTitle: "Aroma Tetap Segar & Aman dari KRL hingga Kelas Ber-AC",
+    solutionDescription:
+      "Scentara membaca suhu serta kelembapan Depok/Jakarta setiap pagi dan memberi peringatan cloying sebelum aroma bentrok di ruangan ber-AC tertutup.",
+    solutionImpact: "0% risiko menyengat & lebih percaya diri di kelas.",
     accentBg: "#F8E3E0",
     accentFg: "#94483E",
   },
@@ -135,6 +139,10 @@ export const PAIN_POINTS = [
     description:
       "Istilah teknis seperti bergamot atau vetiver sulit dibayangkan, sementara ketidaktahuan dosis EDT, EDP, maupun Extrait membuat pemakaian boros dan cepat habis.",
     impact: "Pemakaian boros hingga 30–40% akibat asal semprot.",
+    solutionTitle: "Takaran Presisi EDT, EDP & Extrait di Titik Nadi",
+    solutionDescription:
+      "Istilah teknis diubah menjadi narasi suasana sehari-hari, disertai batas jumlah semprotan aman dan peta titik semprot sesuai konsentrasi parfum.",
+    solutionImpact: "Hemat cairan parfum hingga 30–40% tanpa tebak-tebakan.",
     accentBg: "#FBF0C8",
     accentFg: "#7A5B0A",
   },
@@ -145,6 +153,10 @@ export const PAIN_POINTS = [
     description:
       "Menatap beberapa botol penuh dan decant setiap pagi membuat bingung menyesuaikan aroma dengan jadwal kuliah, presentasi, hingga acara malam—berujung memakai parfum yang sama terus.",
     impact: "Habis 5–10 menit setiap pagi & koleksi terbengkalai.",
+    solutionTitle: "1 Rekomendasi Pasti dalam < 1 Menit Setiap Pagi",
+    solutionDescription:
+      "Agenda kuliah, presentasi, dan kegiatan malam otomatis dipasangkan dengan rak Full Bottle maupun Decant milikmu agar semua botol terpakai merata.",
+    solutionImpact: "Keputusan < 1 menit & rotasi koleksi lebih seimbang.",
     accentBg: "#DBF2F1",
     accentFg: "#287778",
   },
@@ -423,6 +435,19 @@ export const ENCYCLOPEDIA_SAMPLES = [
     volume: "Decant · 5 mL",
     levelPct: 32,
     levelColor: "#E07A6B",
+  },
+  {
+    name: "Velvet Musk",
+    brand: "HMNS · Lokal",
+    concentration: "Eau de Parfum",
+    chips: ["Floral", "Woody"] as AromaCategory[],
+    thumb: "/images/thumb-luna-bloom.svg",
+    thumbBg: "#E8E2F1",
+    notes: "Peony, Jasmine, White Musk",
+    narrative: "Lembut & bersih seperti pakaian hangat, aman hingga sore hari.",
+    volume: "Decant · 10 mL",
+    levelPct: 68,
+    levelColor: "#359FA0",
   },
 ];
 

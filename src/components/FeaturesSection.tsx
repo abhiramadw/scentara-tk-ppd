@@ -29,6 +29,7 @@ import { RevealOnScroll } from "./RevealOnScroll";
 type PyramidTier = "top" | "middle" | "base";
 type WeatherPresetKey = "cerah" | "terik" | "hujan";
 type ConcentrationKey = "EDT" | "EDP" | "Extrait";
+type SprayModeKey = "kulit" | "pakaian";
 type FilterKey = "Semua" | "Floral" | "Fresh" | "Woody" | "Citrus";
 
 const WEATHER_PRESETS: Record<
@@ -153,13 +154,128 @@ const CONCENTRATION_GUIDE: Record<
   },
 };
 
-const SPRAY_POINTS = [
-  { num: 1, spot: "Belakang telinga", qty: "1 semprot", detail: "Hangat & tidak langsung terpapar angin." },
-  { num: 2, spot: "Leher", qty: "1 semprot", detail: "Membantu proyeksi lembut saat berbicara." },
-  { num: 3, spot: "Dada", qty: "1 semprot", detail: "Terkunci oleh suhu tubuh sepanjang kuliah." },
-  { num: 4, spot: "Area pakaian / hijab", qty: "1 semprot", detail: "Alternatif aman untuk kulit sensitif & hijab." },
-  { num: 5, spot: "Pergelangan tangan", qty: "1 semprot", detail: "Jangan digosok agar top notes tetap utuh." },
-];
+interface SprayPointItem {
+  num: number;
+  x: number;
+  y: number;
+  spot: string;
+  qty: string;
+  detail: string;
+  quote: string;
+}
+
+const SPRAY_MODE_META: Record<
+  SprayModeKey,
+  { label: string; distance: string; summary: string }
+> = {
+  kulit: {
+    label: "Kulit / Nadi",
+    distance: "Jarak 10–15 cm",
+    summary: "Memanfaatkan panas alami titik nadi agar aroma berkembang bertahap.",
+  },
+  pakaian: {
+    label: "Pakaian / Hijab",
+    distance: "Jarak 15–20 cm",
+    summary: "Aman untuk kulit sensitif & hijab—beri jarak agar tidak meninggalkan noda.",
+  },
+};
+
+const SPRAY_POINTS_BY_MODE: Record<SprayModeKey, SprayPointItem[]> = {
+  kulit: [
+    {
+      num: 1,
+      x: 70,
+      y: 27,
+      spot: "Belakang telinga",
+      qty: "1 semprot",
+      detail: "Hangat & tidak langsung terpapar angin, awet saat masuk kelas ber-AC.",
+      quote: "Semprot 1× di belakang telinga ya—area ini hangat jadi aromanya naik lembut tanpa menyengat!",
+    },
+    {
+      num: 2,
+      x: 50,
+      y: 42,
+      spot: "Leher",
+      qty: "1 semprot",
+      detail: "Membantu proyeksi lembut saat berdiskusi atau presentasi.",
+      quote: "Di leher cukup 1 semprot dari jarak 10–15 cm supaya tetap sopan saat duduk sebelahan di kelas.",
+    },
+    {
+      num: 3,
+      x: 50,
+      y: 61,
+      spot: "Dada",
+      qty: "1 semprot",
+      detail: "Terkunci oleh suhu tubuh di balik baju sepanjang jam kuliah.",
+      quote: "Bagian dada itu titik paling awet! Suhu tubuh bantu aromamu bertahan seharian.",
+    },
+    {
+      num: 4,
+      x: 31,
+      y: 55,
+      spot: "Bahu / Kerah dalam",
+      qty: "1 semprot",
+      detail: "Alternatif tambahan agar transisi dari outdoor panas ke AC tetap halus.",
+      quote: "Kalau cuaca Depok lagi terik, cukup tambah 1 semprot tipis di area bahu ini saja.",
+    },
+    {
+      num: 5,
+      x: 84,
+      y: 84,
+      spot: "Pergelangan tangan",
+      qty: "1 semprot",
+      detail: "Jangan digosok setelah disemprot agar top notes tetap utuh.",
+      quote: "Ingat! Setelah semprot di pergelangan tangan, jangan digosok ya supaya top notes nggak pecah.",
+    },
+  ],
+  pakaian: [
+    {
+      num: 1,
+      x: 70,
+      y: 27,
+      spot: "Sisi luar hijab / kerah",
+      qty: "1 semprot",
+      detail: "Semprot dari jarak 15–20 cm agar kabut parfum menyebar merata di kain.",
+      quote: "Untuk hijab atau kerah, beri jarak 15–20 cm ya supaya tidak menggumpal di satu titik.",
+    },
+    {
+      num: 2,
+      x: 50,
+      y: 42,
+      spot: "Lipatan kerah depan",
+      qty: "1 semprot",
+      detail: "Menghasilkan jejak aroma bersih setiap kali bergerak tanpa menusuk hidung.",
+      quote: "Lipatan kerah depan bikin aromamu tercium rapi saat presentasi tanpa langsung menyengat.",
+    },
+    {
+      num: 3,
+      x: 50,
+      y: 61,
+      spot: "Dada baju bagian luar",
+      qty: "1 semprot",
+      detail: "Serat kain menahan molekul parfum lebih lama saat beraktivitas di kampus.",
+      quote: "Kain menahan parfum lebih lama lho—jadi nggak perlu semprot ulang berkali-kali!",
+    },
+    {
+      num: 4,
+      x: 31,
+      y: 55,
+      spot: "Bahu outer / almamater",
+      qty: "1 semprot",
+      detail: "Aman bagi pemilik kulit sensitif dan menghindari noda pada kain berwarna terang.",
+      quote: "Kulit sensitif? Arahkan ke bahu outer dengan jarak aman supaya kain tetap bersih bebas noda.",
+    },
+    {
+      num: 5,
+      x: 84,
+      y: 84,
+      spot: "Ujung lengan pakaian",
+      qty: "1 semprot",
+      detail: "Memberi kesan segar tipis saat mencatat atau berjabat tangan.",
+      quote: "1 semprot tipis di ujung lengan bikin suasana segar tiap kali kamu menggerakkan tangan.",
+    },
+  ],
+};
 
 const PYRAMID_TIERS: Record<
   PyramidTier,
@@ -205,7 +321,11 @@ export function FeaturesSection() {
   const [activeDayId, setActiveDayId] = useState<string>("sel");
   const [activeAgendaId, setActiveAgendaId] = useState<string>("kuliah");
   const [concentration, setConcentration] = useState<ConcentrationKey>("EDP");
+  const [sprayMode, setSprayMode] = useState<SprayModeKey>("kulit");
   const [activeSprayPoint, setActiveSprayPoint] = useState<number>(1);
+  const [hoveredSprayPoint, setHoveredSprayPoint] = useState<number | null>(null);
+  const [isCharHovered, setIsCharHovered] = useState(false);
+  const [isCharPinned, setIsCharPinned] = useState(false);
   const [activeTier, setActiveTier] = useState<PyramidTier>("top");
   const [catalogFilter, setCatalogFilter] = useState<FilterKey>("Semua");
   const [selectedNote, setSelectedNote] = useState<NoteDetail | null>(null);
@@ -217,8 +337,13 @@ export function FeaturesSection() {
     AGENDA_ITEMS.find((a) => a.id === activeAgendaId) ?? AGENDA_ITEMS[0];
   const activeDay =
     AGENDA_DAYS.find((d) => d.id === activeDayId) ?? AGENDA_DAYS[1];
+  const sprayPoints = SPRAY_POINTS_BY_MODE[sprayMode];
   const activePointObj =
-    SPRAY_POINTS.find((p) => p.num === activeSprayPoint) ?? SPRAY_POINTS[0];
+    sprayPoints.find((p) => p.num === activeSprayPoint) ?? sprayPoints[0];
+  const previewPointObj =
+    sprayPoints.find((p) => p.num === (hoveredSprayPoint ?? activeSprayPoint)) ??
+    activePointObj;
+  const showCharSpeech = isCharHovered || isCharPinned || hoveredSprayPoint !== null;
 
   const hasAcOrLab = selectedRooms.includes("ac") || selectedRooms.includes("lab");
   const hasOutdoor = selectedRooms.includes("outdoor") || selectedRooms.includes("transit");
@@ -494,128 +619,135 @@ export function FeaturesSection() {
         <div className="mt-7 grid gap-7 lg:grid-cols-2">
           {/* MVP 3: Integrasi Jadwal Harian & Agenda Mahasiswa */}
           <RevealOnScroll delayMs={40}>
-            <article className="group flex h-full flex-col gap-5 rounded-[24px] border border-[#F5F5F5] bg-white p-6 shadow-scentara-card-hover hover:border-[#8AD6D1] md:p-7">
-              <div>
-                <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#F6DFCB] text-[#8A4F25] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
-                    <CalendarClock className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <span className="text-[11px] font-bold tracking-[0.08em] text-[#359FA0] uppercase">
-                      Fitur MVP 03
+            <article className="group flex h-full flex-col justify-between gap-5 rounded-[24px] border border-[#F5F5F5] bg-white p-6 shadow-scentara-card-hover hover:border-[#8AD6D1] md:p-7">
+              <div className="space-y-5">
+                <div>
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#F6DFCB] text-[#8A4F25] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+                      <CalendarClock className="h-5 w-5" />
                     </span>
-                    <h3 className="text-[20px] font-extrabold text-[#133838]">
-                      Integrasi Jadwal Harian &amp; Agenda Mahasiswa
-                    </h3>
+                    <div>
+                      <span className="text-[11px] font-bold tracking-[0.08em] text-[#359FA0] uppercase">
+                        Fitur MVP 03
+                      </span>
+                      <h3 className="text-[20px] font-extrabold text-[#133838]">
+                        Integrasi Jadwal Harian &amp; Agenda Mahasiswa
+                      </h3>
+                    </div>
+                  </div>
+
+                  <p className="mt-4 text-[14px] leading-[1.6] text-[#4A6A69]">
+                    Pilih hari dan jadwal kegiatan di bawah untuk melihat bagaimana Scentara
+                    menyelaraskan aroma serta menyarankan{" "}
+                    <strong className="font-semibold text-[#133838]">transisi aroma</strong>{" "}
+                    untuk acara malam.
+                  </p>
+                </div>
+
+                {/* Mini Day Strip matching Figma 06_Agenda_Harian v2 */}
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between text-[12px]">
+                    <span className="font-bold text-[#133838]">{activeDay.fullLabel}</span>
+                    <span className="font-medium text-[#4A6A69]">
+                      {activeDay.count} kegiatan terjadwal
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-5 gap-2">
+                    {AGENDA_DAYS.map((d) => {
+                      const isSelected = d.id === activeDayId;
+                      return (
+                        <button
+                          key={d.id}
+                          type="button"
+                          onClick={() => {
+                            setActiveDayId(d.id);
+                            setActiveAgendaId(d.defaultAgenda);
+                          }}
+                          className={`flex flex-col items-center justify-center rounded-[16px] py-2 transition-all duration-200 hover:-translate-y-0.5 ${
+                            isSelected
+                              ? "bg-scentara-feature-dark text-white shadow-scentara-sm"
+                              : "border border-[#D3E8E7] bg-[#F3FBFA] text-[#133838] hover:bg-[#EBF5F6]"
+                          }`}
+                        >
+                          <span
+                            className={`text-[11px] font-semibold ${
+                              isSelected ? "text-[#DBF2F1]" : "text-[#4A6A69]"
+                            }`}
+                          >
+                            {d.day}
+                          </span>
+                          <span className="text-[16px] leading-tight font-extrabold">
+                            {d.date}
+                          </span>
+                          <span
+                            className={`mt-0.5 h-1.5 w-1.5 rounded-full ${
+                              !d.hasDot
+                                ? "bg-transparent"
+                                : isSelected
+                                  ? "bg-white"
+                                  : "bg-[#359FA0]"
+                            }`}
+                          />
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
 
-                <p className="mt-4 text-[14px] leading-[1.6] text-[#4A6A69]">
-                  Pilih hari dan jadwal kegiatan di bawah untuk melihat bagaimana Scentara
-                  menyelaraskan aroma serta menyarankan{" "}
-                  <strong className="font-semibold text-[#133838]">transisi aroma</strong>{" "}
-                  untuk acara malam.
-                </p>
-              </div>
-
-              {/* Mini Day Strip matching Figma 06_Agenda_Harian v2 */}
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between text-[12px]">
-                  <span className="font-bold text-[#133838]">{activeDay.fullLabel}</span>
-                  <span className="font-medium text-[#4A6A69]">
-                    {activeDay.count} kegiatan terjadwal
-                  </span>
-                </div>
-                <div className="grid grid-cols-5 gap-2">
-                  {AGENDA_DAYS.map((d) => {
-                    const isSelected = d.id === activeDayId;
+                <div className="space-y-3">
+                  {AGENDA_ITEMS.map((item) => {
+                    const active = item.id === activeAgendaId;
                     return (
                       <button
-                        key={d.id}
+                        key={item.id}
                         type="button"
-                        onClick={() => {
-                          setActiveDayId(d.id);
-                          setActiveAgendaId(d.defaultAgenda);
-                        }}
-                        className={`flex flex-col items-center justify-center rounded-[16px] py-2 transition-all duration-200 hover:-translate-y-0.5 ${
-                          isSelected
-                            ? "bg-scentara-feature-dark text-white shadow-scentara-sm"
-                            : "border border-[#D3E8E7] bg-[#F3FBFA] text-[#133838] hover:bg-[#EBF5F6]"
+                        onClick={() => setActiveAgendaId(item.id)}
+                        className={`flex w-full items-center justify-between rounded-[20px] px-4 py-3 text-left transition-all duration-200 hover:-translate-y-0.5 ${
+                          active
+                            ? "border-2 border-[#359FA0] bg-[#DBF2F1]/45 shadow-scentara-card"
+                            : "border border-[#D3E8E7]/70 bg-white shadow-scentara-sm hover:bg-[#F3FBFA]"
                         }`}
                       >
-                        <span
-                          className={`text-[11px] font-semibold ${
-                            isSelected ? "text-[#DBF2F1]" : "text-[#4A6A69]"
-                          }`}
-                        >
-                          {d.day}
-                        </span>
-                        <span className="text-[16px] leading-tight font-extrabold">
-                          {d.date}
-                        </span>
-                        <span
-                          className={`mt-0.5 h-1.5 w-1.5 rounded-full ${
-                            !d.hasDot
-                              ? "bg-transparent"
-                              : isSelected
-                                ? "bg-white"
-                                : "bg-[#359FA0]"
-                          }`}
-                        />
+                        <div className="flex items-center gap-3.5">
+                          <span
+                            className="h-11 w-1.5 rounded-[3px]"
+                            style={{ backgroundColor: item.accent }}
+                          />
+                          <div className="w-12">
+                            <div className="text-[15px] font-extrabold text-[#133838]">
+                              {item.start}
+                            </div>
+                            <div className="text-[12px] text-[#4A6A69]">{item.end}</div>
+                          </div>
+                          <span className="h-10 w-[1px] bg-[#D3E8E7]" />
+                          <div>
+                            <div className="text-[15px] font-bold text-[#133838]">
+                              {item.title}
+                            </div>
+                            <div className="flex items-center gap-1 text-[12px] text-[#4A6A69]">
+                              <MapPin className="h-3 w-3 text-[#359FA0]" />
+                              <span>{item.place}</span>
+                            </div>
+                          </div>
+                        </div>
+                        <AromaChip category={item.chip} />
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              <div className="space-y-3">
-                {AGENDA_ITEMS.map((item) => {
-                  const active = item.id === activeAgendaId;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setActiveAgendaId(item.id)}
-                      className={`flex w-full items-center justify-between rounded-[20px] px-4 py-3 text-left transition-all duration-200 hover:-translate-y-0.5 ${
-                        active
-                          ? "border-2 border-[#359FA0] bg-[#DBF2F1]/45 shadow-scentara-card"
-                          : "border border-[#D3E8E7]/70 bg-white shadow-scentara-sm hover:bg-[#F3FBFA]"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3.5">
-                        <span
-                          className="h-11 w-1.5 rounded-[3px]"
-                          style={{ backgroundColor: item.accent }}
-                        />
-                        <div className="w-12">
-                          <div className="text-[15px] font-extrabold text-[#133838]">
-                            {item.start}
-                          </div>
-                          <div className="text-[12px] text-[#4A6A69]">{item.end}</div>
-                        </div>
-                        <span className="h-10 w-[1px] bg-[#D3E8E7]" />
-                        <div>
-                          <div className="text-[15px] font-bold text-[#133838]">
-                            {item.title}
-                          </div>
-                          <div className="flex items-center gap-1 text-[12px] text-[#4A6A69]">
-                            <MapPin className="h-3 w-3 text-[#359FA0]" />
-                            <span>{item.place}</span>
-                          </div>
-                        </div>
-                      </div>
-                      <AromaChip category={item.chip} />
-                    </button>
-                  );
-                })}
-
-                <div className="rounded-[18px] bg-scentara-banner-dark px-4 py-3.5 text-white">
+              <div className="rounded-[18px] bg-scentara-banner-dark px-4 py-3.5 text-white">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="text-[11px] font-bold tracking-[0.06em] text-[#8AD6D1] uppercase">
                     Catatan Agenda: {activeAgenda.title}
                   </div>
-                  <div className="mt-1 text-[13px] font-semibold text-[#F3FBFA]">
-                    {activeAgenda.note}
-                  </div>
+                  <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#DBF2F1]">
+                    {activeAgenda.start}–{activeAgenda.end} WIB
+                  </span>
+                </div>
+                <div className="mt-1.5 text-[13px] font-semibold text-[#F3FBFA]">
+                  {activeAgenda.note}
                 </div>
               </div>
             </article>
@@ -623,35 +755,32 @@ export function FeaturesSection() {
 
           {/* MVP 4: Panduan Takaran & Titik Semprot */}
           <RevealOnScroll delayMs={100}>
-            <article className="group flex h-full flex-col gap-5 rounded-[24px] border border-[#F5F5F5] bg-white p-6 shadow-scentara-card-hover hover:border-[#8AD6D1] md:p-7">
-              <div>
-                <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#F8E3E0] text-[#94483E] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
-                    <SprayCan className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <span className="text-[11px] font-bold tracking-[0.08em] text-[#359FA0] uppercase">
-                      Fitur MVP 04
+            <article className="group flex h-full flex-col justify-between gap-4 rounded-[24px] border border-[#F5F5F5] bg-white p-6 shadow-scentara-card-hover hover:border-[#8AD6D1] md:p-7">
+              <div className="space-y-4">
+                <div>
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#F8E3E0] text-[#94483E] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+                      <SprayCan className="h-5 w-5" />
                     </span>
-                    <h3 className="text-[20px] font-extrabold text-[#133838]">
-                      Panduan Takaran &amp; Titik Semprot
-                    </h3>
+                    <div>
+                      <span className="text-[11px] font-bold tracking-[0.08em] text-[#359FA0] uppercase">
+                        Fitur MVP 04
+                      </span>
+                      <h3 className="text-[20px] font-extrabold text-[#133838]">
+                        Panduan Takaran &amp; Titik Semprot
+                      </h3>
+                    </div>
                   </div>
+
+                  <p className="mt-4 text-[14px] leading-[1.6] text-[#4A6A69]">
+                    Pilih konsentrasi parfummu (<strong>EDT</strong>, <strong>EDP</strong>,{" "}
+                    <strong>Extrait</strong>) dan ketuk titik semprot untuk menghindari{" "}
+                    <em>overspraying</em> serta menghemat pemakaian hingga 30–40%.
+                  </p>
                 </div>
 
-                <p className="mt-4 text-[14px] leading-[1.6] text-[#4A6A69]">
-                  Pilih konsentrasi parfummu (<strong>EDT</strong>, <strong>EDP</strong>,{" "}
-                  <strong>Extrait</strong>) dan ketuk titik semprot untuk menghindari{" "}
-                  <em>overspraying</em> serta menghemat pemakaian hingga 30–40%.
-                </p>
-              </div>
-
-              <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[12px] font-bold text-[#133838]">
-                    Pilih Konsentrasi:
-                  </span>
-                  <div className="flex gap-1.5">
+                  <div className="flex gap-1">
                     {(["EDT", "EDP", "Extrait"] as const).map((conc) => (
                       <button
                         key={conc}
@@ -667,15 +796,40 @@ export function FeaturesSection() {
                       </button>
                     ))}
                   </div>
+
+                  <div className="inline-flex rounded-full border border-[#D3E8E7] bg-[#F3FBFA] p-0.5">
+                    {(["kulit", "pakaian"] as const).map((modeKey) => {
+                      const active = sprayMode === modeKey;
+                      return (
+                        <button
+                          key={modeKey}
+                          type="button"
+                          onClick={() => setSprayMode(modeKey)}
+                          className={`rounded-full px-2.5 py-1 text-[11px] font-bold transition-all ${
+                            active
+                              ? "bg-[#133838] text-white"
+                              : "text-[#4A6A69] hover:text-[#133838]"
+                          }`}
+                        >
+                          {SPRAY_MODE_META[modeKey].label}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-4 rounded-[20px] border border-[#D3E8E7]/70 bg-[#F3FBFA] p-3.5">
-                  <div className="flex h-16 w-24 shrink-0 items-center justify-center rounded-[16px] bg-scentara-feature-dark text-[24px] font-extrabold text-white transition-all duration-300">
+                  <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-[14px] bg-scentara-feature-dark text-[22px] font-extrabold text-white transition-all duration-300">
                     {concInfo.sprays}
                   </div>
-                  <div>
-                    <div className="text-[14px] font-bold text-[#133838]">
-                      {concInfo.title}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <span className="text-[14px] font-bold text-[#133838]">
+                        {concInfo.title}
+                      </span>
+                      <span className="rounded-full bg-[#DBF2F1] px-2 py-0.5 text-[10px] font-bold text-[#287778]">
+                        {SPRAY_MODE_META[sprayMode].distance}
+                      </span>
                     </div>
                     <div className="mt-0.5 text-[12px] text-[#4A6A69]">
                       {concInfo.subtitle}
@@ -684,20 +838,102 @@ export function FeaturesSection() {
                 </div>
 
                 <div className="grid items-center gap-4 rounded-[20px] border border-[#D3E8E7]/70 bg-white p-4 sm:grid-cols-12">
-                  <div className="flex justify-center sm:col-span-5">
-                    <img
-                      src="/images/body-spray-guide.svg"
-                      alt="Ilustrasi Titik Semprot Parfum Scentara"
-                      className="h-40 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                    />
+                  {/* Interactive Body Illustration with Hover Chat Bubble & Pulsing Hotspots */}
+                  <div className="flex flex-col items-center sm:col-span-5">
+                    <div
+                      onMouseEnter={() => setIsCharHovered(true)}
+                      onMouseLeave={() => {
+                        setIsCharHovered(false);
+                        setHoveredSprayPoint(null);
+                      }}
+                      onClick={() => setIsCharPinned((prev) => !prev)}
+                      className="group/char relative mx-auto aspect-[220/249] w-[164px] cursor-pointer select-none"
+                    >
+                      {/* Speech / Chat Bubble when hovering or interacting with the character */}
+                      <div
+                        role="status"
+                        aria-live="polite"
+                        className={`pointer-events-none absolute bottom-[calc(100%+10px)] left-1/2 z-30 w-[228px] -translate-x-1/2 rounded-[16px] border border-[#8AD6D1] bg-white px-3.5 py-2.5 text-left shadow-scentara-md transition-all duration-200 ${
+                          showCharSpeech
+                            ? "translate-y-0 scale-100 opacity-100"
+                            : "translate-y-2 scale-95 opacity-0"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold tracking-[0.06em] text-[#287778] uppercase">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#359FA0]" />
+                            Scentara Buddy
+                          </span>
+                          <span className="rounded-full bg-[#DBF2F1] px-2 py-0.5 text-[10px] font-bold text-[#287778]">
+                            {concentration} · {concInfo.sprays}
+                          </span>
+                        </div>
+                        <p className="mt-1.5 text-[11.5px] leading-[1.45] font-medium text-[#133838]">
+                          &ldquo;{previewPointObj.quote}&rdquo;
+                        </p>
+                        <span
+                          aria-hidden="true"
+                          className="absolute -bottom-2 left-1/2 h-3.5 w-3.5 -translate-x-1/2 rotate-45 border-r border-b border-[#8AD6D1] bg-white"
+                        />
+                      </div>
+
+                      <img
+                        src="/images/body-spray-guide.svg"
+                        alt="Ilustrasi Titik Semprot Parfum Scentara"
+                        className="h-full w-full object-contain transition-transform duration-300 group-hover/char:scale-[1.04]"
+                      />
+
+                      {/* Interactive Hotspots 1-5 on the Character */}
+                      {sprayPoints.map((p) => {
+                        const isActive =
+                          p.num === activeSprayPoint || p.num === hoveredSprayPoint;
+                        return (
+                          <button
+                            key={p.num}
+                            type="button"
+                            aria-label={`Pilih titik semprot ${p.num}: ${p.spot}`}
+                            onMouseEnter={() => {
+                              setHoveredSprayPoint(p.num);
+                              setIsCharHovered(true);
+                            }}
+                            onMouseLeave={() => setHoveredSprayPoint(null)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setActiveSprayPoint(p.num);
+                            }}
+                            style={{ left: `${p.x}%`, top: `${p.y}%` }}
+                            className={`absolute z-10 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white text-[10px] font-extrabold text-white shadow-scentara-sm transition-all duration-200 ${
+                              isActive
+                                ? "scale-125 bg-[#C4574A] ring-4 ring-[#F8E3E0]"
+                                : "bg-[#E07A6B]/95 hover:scale-115 hover:bg-[#C4574A]"
+                            }`}
+                          >
+                            {isActive && (
+                              <span
+                                aria-hidden="true"
+                                className="animate-ring-ping pointer-events-none absolute inset-0 rounded-full bg-[#E07A6B]"
+                              />
+                            )}
+                            <span className="relative z-10">{p.num}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <span className="mt-1 text-center text-[10.5px] font-medium text-[#4A6A69]">
+                      Hover karakter &amp; ketuk titik 1–5
+                    </span>
                   </div>
+
                   <div className="space-y-1.5 sm:col-span-7">
-                    {SPRAY_POINTS.map((p) => {
+                    {sprayPoints.map((p) => {
                       const active = p.num === activeSprayPoint;
                       return (
                         <button
                           key={p.num}
                           type="button"
+                          onMouseEnter={() => setHoveredSprayPoint(p.num)}
+                          onMouseLeave={() => setHoveredSprayPoint(null)}
                           onClick={() => setActiveSprayPoint(p.num)}
                           className={`flex w-full items-center justify-between rounded-[12px] px-2.5 py-1.5 text-left text-[12px] transition-all ${
                             active
@@ -707,7 +943,7 @@ export function FeaturesSection() {
                         >
                           <div className="flex items-center gap-2">
                             <span
-                              className={`flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold text-white transition-transform ${
+                              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white transition-transform ${
                                 active ? "scale-110 bg-[#C4574A]" : "bg-[#E07A6B]"
                               }`}
                             >
@@ -715,22 +951,27 @@ export function FeaturesSection() {
                             </span>
                             <span className="font-bold text-[#133838]">{p.spot}</span>
                           </div>
-                          <span className="font-semibold text-[#C4574A]">{p.qty}</span>
+                          <span className="shrink-0 font-semibold text-[#C4574A]">
+                            {p.qty}
+                          </span>
                         </button>
                       );
                     })}
                   </div>
                 </div>
+              </div>
 
-                <div className="flex items-start gap-3 rounded-[20px] bg-[#FBF0C8] p-4">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#E3A93A] text-white">
-                    <Lightbulb className="h-4 w-4" />
-                  </span>
-                  <div className="text-[12px] leading-[1.5] text-[#5B4608]">
-                    <span className="font-bold text-[#7A5B0A]">
-                      Titik #{activePointObj.num} ({activePointObj.spot}):
-                    </span>{" "}
-                    {activePointObj.detail}
+              <div className="flex items-start gap-3 rounded-[20px] bg-[#FBF0C8] p-4">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#E3A93A] text-white">
+                  <Lightbulb className="h-4 w-4" />
+                </span>
+                <div className="text-[12px] leading-[1.5] text-[#5B4608]">
+                  <span className="font-bold text-[#7A5B0A]">
+                    Titik #{activePointObj.num} ({activePointObj.spot}):
+                  </span>{" "}
+                  {activePointObj.detail}
+                  <div className="mt-0.5 text-[11px] font-medium text-[#7A5B0A]/90">
+                    {SPRAY_MODE_META[sprayMode].summary}
                   </div>
                 </div>
               </div>
@@ -746,7 +987,7 @@ export function FeaturesSection() {
           >
             <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
               {/* Left: Feature Explanation + Interactive Aroma Pyramid */}
-              <div className="lg:col-span-6">
+              <div className="space-y-5 lg:col-span-6">
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#E8E2F1] text-[#5B4B7A]">
                     <BookOpen className="h-5 w-5" />
@@ -880,7 +1121,7 @@ export function FeaturesSection() {
                 </div>
 
                 {/* Clickable Fragrance Notes Pills */}
-                <div className="mt-5">
+                <div>
                   <div className="text-[13px] font-bold text-[#133838]">
                     Ketuk Notes untuk Penjelasan Narasi &amp; Parfum Serupa:
                   </div>
@@ -911,93 +1152,110 @@ export function FeaturesSection() {
 
               {/* Right: Filterable Katalog Lokal & Koleksi Pribadi Preview */}
               <div className="space-y-3.5 lg:col-span-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[15px] font-bold text-[#133838]">
-                    Katalog Lokal &amp; Rak Koleksi Pribadi
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#DBF2F1] px-3 py-1 text-[11px] font-bold text-[#287778]">
-                    <Sparkles className="h-3 w-3" /> Lokal + Global
-                  </span>
-                </div>
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[15px] font-bold text-[#133838]">
+                      Katalog Lokal &amp; Rak Koleksi Pribadi
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#DBF2F1] px-3 py-1 text-[11px] font-bold text-[#287778]">
+                      <Sparkles className="h-3 w-3" /> Lokal + Global
+                    </span>
+                  </div>
 
-                {/* Interactive Filter Chips matching 05_Ensiklopedia_Parfum v2 */}
-                <div className="flex flex-wrap gap-2">
-                  {FILTER_OPTIONS.map((filter) => {
-                    const active = catalogFilter === filter;
-                    return (
-                      <button
-                        key={filter}
-                        type="button"
-                        onClick={() => setCatalogFilter(filter)}
-                        className={`rounded-full px-3.5 py-1.5 text-[12px] transition-all duration-200 ${
-                          active
-                            ? "bg-scentara-cta font-bold text-white shadow-scentara-sm"
-                            : "border-2 border-[#359FA0] bg-white font-semibold text-[#359FA0] hover:bg-[#EBF5F6]"
-                        }`}
-                      >
-                        {filter}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="space-y-3.5">
-                  {filteredCatalog.map((perfume) => (
-                    <div
-                      key={perfume.name}
-                      className="group rounded-[20px] border border-[#D3E8E7]/70 bg-[#F3FBFA]/70 p-4 shadow-scentara-card-hover hover:border-[#8AD6D1] hover:bg-white"
-                    >
-                      <div className="flex items-start gap-3.5">
-                        <div
-                          className="flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-[18px] p-2 transition-transform duration-300 group-hover:scale-105"
-                          style={{ backgroundColor: perfume.thumbBg }}
+                  {/* Interactive Filter Chips matching 05_Ensiklopedia_Parfum v2 */}
+                  <div className="flex flex-wrap gap-2">
+                    {FILTER_OPTIONS.map((filter) => {
+                      const active = catalogFilter === filter;
+                      return (
+                        <button
+                          key={filter}
+                          type="button"
+                          onClick={() => setCatalogFilter(filter)}
+                          className={`rounded-full px-3.5 py-1.5 text-[12px] transition-all duration-200 ${
+                            active
+                              ? "bg-scentara-cta font-bold text-white shadow-scentara-sm"
+                              : "border-2 border-[#359FA0] bg-white font-semibold text-[#359FA0] hover:bg-[#EBF5F6]"
+                          }`}
                         >
-                          <img
-                            src={perfume.thumb}
-                            alt={perfume.name}
-                            className="h-full w-full object-contain"
-                          />
-                        </div>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <div>
-                              <h4 className="text-[17px] font-extrabold text-[#133838]">
-                                {perfume.name}
-                              </h4>
-                              <div className="text-[12px] font-semibold text-[#287778]">
-                                {perfume.brand} · {perfume.concentration}
+                          {filter}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="space-y-3">
+                    {filteredCatalog.map((perfume) => (
+                      <div
+                        key={perfume.name}
+                        className="group rounded-[20px] border border-[#D3E8E7]/70 bg-[#F3FBFA]/70 p-3.5 shadow-scentara-card-hover hover:border-[#8AD6D1] hover:bg-white"
+                      >
+                        <div className="flex items-start gap-3.5">
+                          <div
+                            className="flex h-[70px] w-[70px] shrink-0 items-center justify-center rounded-[16px] p-2 transition-transform duration-300 group-hover:scale-105"
+                            style={{ backgroundColor: perfume.thumbBg }}
+                          >
+                            <img
+                              src={perfume.thumb}
+                              alt={perfume.name}
+                              className="h-full w-full object-contain"
+                            />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div>
+                                <h4 className="text-[16px] font-extrabold text-[#133838]">
+                                  {perfume.name}
+                                </h4>
+                                <div className="text-[12px] font-semibold text-[#287778]">
+                                  {perfume.brand} · {perfume.concentration}
+                                </div>
+                              </div>
+                              <div className="flex gap-1.5">
+                                {perfume.chips.map((c) => (
+                                  <AromaChip key={c} category={c} />
+                                ))}
                               </div>
                             </div>
-                            <div className="flex gap-1.5">
-                              {perfume.chips.map((c) => (
-                                <AromaChip key={c} category={c} />
-                              ))}
-                            </div>
-                          </div>
 
-                          <p className="mt-2 text-[12px] leading-[1.5] text-[#4A6A69]">
-                            <span className="font-bold text-[#184848]">Narasi:</span>{" "}
-                            {perfume.narrative}
-                          </p>
+                            <p className="mt-1.5 text-[12px] leading-[1.45] text-[#4A6A69]">
+                              <span className="font-bold text-[#184848]">Narasi:</span>{" "}
+                              {perfume.narrative}
+                            </p>
 
-                          <div className="mt-2.5 flex items-center gap-3">
-                            <span className="shrink-0 text-[11px] font-medium text-[#4A6A69]">
-                              {perfume.volume}
-                            </span>
-                            <div className="h-1.5 flex-1 rounded-[3px] bg-[#DBF2F1]">
-                              <div
-                                className="h-1.5 rounded-[3px] transition-all duration-500"
-                                style={{
-                                  width: `${perfume.levelPct}%`,
-                                  backgroundColor: perfume.levelColor,
-                                }}
-                              />
+                            <div className="mt-2 flex items-center gap-3">
+                              <span className="shrink-0 text-[11px] font-medium text-[#4A6A69]">
+                                {perfume.volume}
+                              </span>
+                              <div className="h-1.5 flex-1 rounded-[3px] bg-[#DBF2F1]">
+                                <div
+                                  className="h-1.5 rounded-[3px] transition-all duration-500"
+                                  style={{
+                                    width: `${perfume.levelPct}%`,
+                                    backgroundColor: perfume.levelColor,
+                                  }}
+                                />
+                              </div>
                             </div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
+                </div>
+
+                {/* Compact Collection Format & Local Brand Summary Bar right below the cards */}
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-[16px] border border-[#D3E8E7] bg-[#F3FBFA] px-4 py-2.5 text-[11.5px]">
+                  <div>
+                    <span className="font-bold text-[#133838]">
+                      Brand Lokal &amp; Decant:
+                    </span>{" "}
+                    <span className="text-[#4A6A69]">
+                      HMNS, Kahf, Alchemist, SAFF &amp; Co. (2–100 mL)
+                    </span>
+                  </div>
+                  <span className="rounded-full bg-[#DBF2F1] px-2.5 py-0.5 text-[11px] font-bold text-[#287778]">
+                    {filteredCatalog.length} contoh tampil
+                  </span>
                 </div>
               </div>
             </div>

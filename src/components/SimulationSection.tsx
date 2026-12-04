@@ -33,6 +33,8 @@ export function SimulationSection() {
 
   const activeWeather =
     WEATHER_OPTIONS.find((w) => w.id === weatherId) ?? WEATHER_OPTIONS[0];
+  const activeRoom =
+    ROOM_OPTIONS.find((r) => r.id === roomId) ?? ROOM_OPTIONS[0];
   const activeAgenda =
     AGENDA_OPTIONS.find((a) => a.id === agendaId) ?? AGENDA_OPTIONS[0];
   const result = computeSimulation(weatherId, roomId, agendaId);
@@ -55,11 +57,12 @@ export function SimulationSection() {
           </p>
         </RevealOnScroll>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* Left Controls Panel */}
-          <RevealOnScroll delayMs={50} className="lg:col-span-5">
-            <div className="space-y-6 rounded-[24px] border border-[#D3E8E7] bg-[#F3FBFA] p-5 shadow-scentara-card sm:p-6">
-              {/* Step 1: Cuaca Lokal */}
+          <RevealOnScroll delayMs={50} className="flex lg:col-span-5">
+            <div className="flex h-full w-full flex-col justify-between gap-6 rounded-[24px] border border-[#D3E8E7] bg-[#F3FBFA] p-5 shadow-scentara-card sm:p-6">
+              <div className="space-y-6">
+                {/* Step 1: Cuaca Lokal */}
               <div>
                 <div className="text-[13px] font-bold text-[#133838]">
                   1. Kondisi Cuaca Lokal Depok / Jakarta
@@ -184,11 +187,30 @@ export function SimulationSection() {
                   })}
                 </div>
               </div>
+              </div>
+
+              {/* Active Scenario Summary Strip so left & right panels stay balanced and aligned */}
+              <div className="rounded-[18px] border border-[#D3E8E7] bg-white px-4 py-3">
+                <div className="text-[11px] font-bold tracking-[0.06em] text-[#359FA0] uppercase">
+                  Skenario Aktif Dipilih
+                </div>
+                <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-[#133838]">
+                  <span className="rounded-full bg-[#DBF2F1] px-2.5 py-0.5 text-[#287778]">
+                    {activeWeather.temp} · {activeWeather.label}
+                  </span>
+                  <span className="rounded-full bg-[#EBF5F6] px-2.5 py-0.5 text-[#287778]">
+                    {activeRoom.label}
+                  </span>
+                  <span className="rounded-full bg-[#FBF0C8] px-2.5 py-0.5 text-[#7A5B0A]">
+                    {activeAgenda.label}
+                  </span>
+                </div>
+              </div>
             </div>
           </RevealOnScroll>
 
           {/* Right Live Output Panel */}
-          <RevealOnScroll delayMs={120} className="space-y-5 lg:col-span-7">
+          <RevealOnScroll delayMs={120} className="flex flex-col justify-between gap-5 lg:col-span-7">
             {/* Hero Recommendation Result Card */}
             <div className="group relative overflow-hidden rounded-[28px] bg-scentara-feature-dark p-6 text-white shadow-scentara-card-hover md:p-7">
               <div
@@ -267,42 +289,48 @@ export function SimulationSection() {
             </div>
 
             {/* Bottom Row: Dosage & Placement + SPL Meters */}
-            <div className="grid gap-5 md:grid-cols-2">
-              <div className="rounded-[20px] border border-[#D3E8E7] bg-[#F3FBFA] p-5 shadow-scentara-card-hover hover:border-[#8AD6D1]">
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 text-[14px] font-bold text-[#133838]">
-                    <SprayCan className="h-4 w-4 text-[#359FA0]" />
-                    Takaran &amp; Titik Semprot
-                  </span>
-                  <span className="rounded-full bg-[#DBF2F1] px-3 py-1 text-[12px] font-extrabold text-[#287778]">
-                    {result.sprays}
-                  </span>
-                </div>
-                <div className="mt-1 text-[12px] text-[#4A6A69]">
-                  Estimasi ketahanan:{" "}
-                  <strong className="text-[#133838]">{result.duration}</strong>
+            <div className="grid flex-1 gap-5 md:grid-cols-2">
+              <div className="flex h-full flex-col justify-between gap-4 rounded-[20px] border border-[#D3E8E7] bg-[#F3FBFA] p-5 shadow-scentara-card-hover hover:border-[#8AD6D1]">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-2 text-[14px] font-bold text-[#133838]">
+                      <SprayCan className="h-4 w-4 text-[#359FA0]" />
+                      Takaran &amp; Titik Semprot
+                    </span>
+                    <span className="rounded-full bg-[#DBF2F1] px-3 py-1 text-[12px] font-extrabold text-[#287778]">
+                      {result.sprays}
+                    </span>
+                  </div>
+                  <div className="mt-1 text-[12px] text-[#4A6A69]">
+                    Estimasi ketahanan:{" "}
+                    <strong className="text-[#133838]">{result.duration}</strong>
+                  </div>
+
+                  <div className="mt-3.5 space-y-2">
+                    {result.placementPoints.map((pt, idx) => (
+                      <div
+                        key={pt.spot}
+                        className="flex items-center justify-between rounded-[14px] bg-white px-3 py-2 text-[12px] transition-transform duration-200 hover:translate-x-1"
+                      >
+                        <span className="flex items-center gap-2 font-bold text-[#133838]">
+                          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#E07A6B] text-[10px] font-bold text-white">
+                            {idx + 1}
+                          </span>
+                          {pt.spot}
+                        </span>
+                        <span className="font-semibold text-[#C4574A]">{pt.count}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
-                <div className="mt-3.5 space-y-2">
-                  {result.placementPoints.map((pt, idx) => (
-                    <div
-                      key={pt.spot}
-                      className="flex items-center justify-between rounded-[14px] bg-white px-3 py-2 text-[12px] transition-transform duration-200 hover:translate-x-1"
-                    >
-                      <span className="flex items-center gap-2 font-bold text-[#133838]">
-                        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#E07A6B] text-[10px] font-bold text-white">
-                          {idx + 1}
-                        </span>
-                        {pt.spot}
-                      </span>
-                      <span className="font-semibold text-[#C4574A]">{pt.count}</span>
-                    </div>
-                  ))}
+                <div className="rounded-[14px] bg-[#DBF2F1]/75 px-3 py-2 text-[11px] font-semibold text-[#287778]">
+                  Jarak ideal 15–20 cm · Hemat cairan hingga 30–40%
                 </div>
               </div>
 
-              <div className="flex flex-col justify-between gap-4 rounded-[20px] border border-[#D3E8E7] bg-white p-5 shadow-scentara-card-hover hover:border-[#8AD6D1]">
-                <div className="space-y-2.5">
+              <div className="flex h-full flex-col justify-between gap-4 rounded-[20px] border border-[#D3E8E7] bg-white p-5 shadow-scentara-card-hover hover:border-[#8AD6D1]">
+                <div className="space-y-3">
                   <div className="text-[14px] font-bold text-[#133838]">
                     Penyesuaian SPL &amp; Notes Utama
                   </div>
@@ -326,27 +354,34 @@ export function SimulationSection() {
                       </div>
                     </div>
                   ))}
+                </div>
 
-                  <div className="pt-1 text-[11px] leading-[1.5] text-[#4A6A69]">
+                <div className="space-y-1.5 rounded-[14px] bg-[#F3FBFA] p-3 text-[11px] leading-[1.45] text-[#4A6A69]">
+                  <div>
                     <strong className="text-[#133838]">Top:</strong>{" "}
-                    {result.notes.top.join(", ")} ·{" "}
-                    <strong className="text-[#133838]">Mid:</strong>{" "}
-                    {result.notes.middle.join(", ")} ·{" "}
+                    {result.notes.top.join(", ")}
+                  </div>
+                  <div>
+                    <strong className="text-[#133838]">Middle:</strong>{" "}
+                    {result.notes.middle.join(", ")}
+                  </div>
+                  <div>
                     <strong className="text-[#133838]">Base:</strong>{" "}
                     {result.notes.base.join(", ")}
                   </div>
                 </div>
-
-                <div className="flex items-start gap-2.5 rounded-[16px] bg-[#FBF0C8] p-3.5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[10px] bg-[#E3A93A] text-white">
-                    <Lightbulb className="h-4 w-4" />
-                  </span>
-                  <p className="text-[12px] leading-[1.5] font-medium text-[#5B4608]">
-                    <strong className="text-[#7A5B0A]">Saran Pemakaian:</strong>{" "}
-                    {result.tip}
-                  </p>
-                </div>
               </div>
+            </div>
+
+            {/* Full-width Usage Tip Banner */}
+            <div className="flex items-start gap-3 rounded-[20px] bg-[#FBF0C8] p-4 shadow-scentara-sm">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#E3A93A] text-white">
+                <Lightbulb className="h-4 w-4" />
+              </span>
+              <p className="text-[12.5px] leading-[1.55] font-medium text-[#5B4608]">
+                <strong className="text-[#7A5B0A]">Saran Pemakaian:</strong>{" "}
+                {result.tip}
+              </p>
             </div>
           </RevealOnScroll>
         </div>
